@@ -1,0 +1,33 @@
+@reference "../../../../app/globals.css";
+
+.list {
+  @apply flex flex-col gap-3;
+}
+
+.list__item {
+  @apply flex-row! items-center justify-between gap-3 px-4;
+}
+
+.list__link {
+  @apply min-w-0 flex-1;
+}
+
+.list__title {
+  @apply truncate font-medium;
+}
+
+.list__count {
+  @apply text-muted-foreground text-sm;
+}
+
+.empty {
+  @apply text-muted-foreground flex flex-col items-center gap-3 py-12 text-center;
+}
+
+.empty__icon {
+  @apply text-muted-foreground/60 size-10;
+}
+
+.empty__text {
+  @apply text-sm;
+}
