@@ -1,0 +1,37 @@
+@reference "../../../../app/globals.css";
+
+.detail {
+  @apply flex list-none flex-col gap-4;
+}
+
+.question {
+  @apply flex flex-col gap-2 rounded-lg border p-4;
+}
+
+.question__header {
+  @apply text-muted-foreground flex items-center gap-1.5 text-xs font-medium;
+}
+
+.question__text {
+  @apply font-medium;
+}
+
+.question__answer {
+  @apply text-muted-foreground text-sm;
+}
+
+.question__options {
+  @apply flex list-none flex-col gap-1;
+}
+
+.question__option {
+  @apply flex items-center gap-2 text-sm;
+}
+
+.question__option--correct {
+  @apply font-medium text-green-600 dark:text-green-500;
+}
+
+.question__option--incorrect {
+  @apply text-destructive;
+}

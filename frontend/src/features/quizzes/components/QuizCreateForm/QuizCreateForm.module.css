@@ -5,7 +5,7 @@
 }
 
 .form__questions {
-  @apply flex w-full flex-col gap-4;
+  @apply flex w-full list-none flex-col gap-4;
 }
 
 .form__actions {

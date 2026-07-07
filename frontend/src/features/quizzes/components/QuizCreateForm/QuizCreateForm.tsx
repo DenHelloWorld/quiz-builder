@@ -60,16 +60,17 @@ export function QuizCreateForm() {
           <FieldErrorSlot errors={[form.formState.errors.title]} />
         </Field>
 
-        <div className={styles.form__questions}>
+        <ul className={styles.form__questions}>
           {fields.map((field, index) => (
-            <QuestionField
-              key={field.id}
-              index={index}
-              removable={fields.length > 1}
-              onRemove={() => remove(index)}
-            />
+            <li key={field.id}>
+              <QuestionField
+                index={index}
+                removable={fields.length > 1}
+                onRemove={() => remove(index)}
+              />
+            </li>
           ))}
-        </div>
+        </ul>
         <FieldErrorSlot errors={[form.formState.errors.questions?.root]} />
 
         <div className={styles.form__actions}>

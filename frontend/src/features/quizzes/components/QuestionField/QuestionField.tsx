@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { ListChecks, Plus, ToggleLeft, Trash2, Type } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,6 +19,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import {
+  QUESTION_TYPES,
+  QUESTION_TYPE_ICONS,
+  QUESTION_TYPE_LABELS,
+} from '../../constants';
 import type { CreateQuizFormValues } from '../../schemas/create-quiz.schema';
 import styles from './QuestionField.module.css';
 
@@ -27,20 +32,6 @@ type Props = {
   removable: boolean;
   onRemove: () => void;
 };
-
-const QUESTION_TYPES = [
-  { value: 'BOOLEAN', label: 'True / False', icon: ToggleLeft },
-  { value: 'INPUT', label: 'Short answer', icon: Type },
-  { value: 'CHECKBOX', label: 'Multiple choice', icon: ListChecks },
-] as const;
-
-const QUESTION_TYPE_LABELS = Object.fromEntries(
-  QUESTION_TYPES.map(({ value, label }) => [value, label]),
-);
-
-const QUESTION_TYPE_ICONS = Object.fromEntries(
-  QUESTION_TYPES.map(({ value, icon }) => [value, icon]),
-);
 
 export function QuestionField({ index, removable, onRemove }: Props) {
   const { control, register, setValue, formState } =
@@ -196,12 +187,12 @@ function CheckboxOptions({ index }: CheckboxOptionsProps) {
   const options =
     useWatch({ control, name: `questions.${index}.options` }) ?? [];
 
-  // Correct answers are tracked by option INDEX, not by option text: two
-  // options can have identical text (the two default blank options, or a
-  // user typing the same answer twice), and `correctAnswer` alone can't
-  // distinguish which one is meant.
   const [checkedIndices, setCheckedIndices] = useState<Set<number>>(
     () => new Set(),
+  );
+
+  const [optionKeys, setOptionKeys] = useState<string[]>(() =>
+    options.map(() => crypto.randomUUID()),
   );
 
   function syncCorrectAnswer(nextChecked: Set<number>, nextOptions: string[]) {
@@ -233,6 +224,7 @@ function CheckboxOptions({ index }: CheckboxOptionsProps) {
   }
 
   function addOption() {
+    setOptionKeys((prev) => [...prev, crypto.randomUUID()]);
     setValue(`questions.${index}.options`, [...options, '']);
   }
 
@@ -244,6 +236,7 @@ function CheckboxOptions({ index }: CheckboxOptionsProps) {
         .map((i) => (i > optionIndex ? i - 1 : i)),
     );
     setCheckedIndices(nextChecked);
+    setOptionKeys((prev) => prev.filter((_, i) => i !== optionIndex));
     setValue(`questions.${index}.options`, nextOptions);
     syncCorrectAnswer(nextChecked, nextOptions);
   }
@@ -251,35 +244,37 @@ function CheckboxOptions({ index }: CheckboxOptionsProps) {
   return (
     <div className={styles.field__options}>
       <Label>Options (check the correct ones)</Label>
-      {options.map((option, optionIndex) => (
-        <div key={optionIndex} className={styles.field__option}>
-          <Checkbox
-            checked={checkedIndices.has(optionIndex)}
-            onCheckedChange={(checked) =>
-              toggleCorrectAnswer(optionIndex, checked === true)
-            }
-          />
-          <Input
-            className={styles['field__option-input']}
-            {...register(`questions.${index}.options.${optionIndex}`, {
-              onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
-                handleOptionTextChange(optionIndex, event.target.value),
-            })}
-            placeholder={`Option ${optionIndex + 1}`}
-          />
-          <Button
-            type="button"
-            variant="destructive"
-            size="icon"
-            aria-label="Remove option"
-            disabled={options.length <= 2}
-            className={cn(options.length <= 2 && 'invisible')}
-            onClick={() => removeOption(optionIndex)}
-          >
-            <Trash2 className="size-4" />
-          </Button>
-        </div>
-      ))}
+      <ul className={styles['field__options-list']}>
+        {options.map((option, optionIndex) => (
+          <li key={optionKeys[optionIndex]} className={styles.field__option}>
+            <Checkbox
+              checked={checkedIndices.has(optionIndex)}
+              onCheckedChange={(checked) =>
+                toggleCorrectAnswer(optionIndex, checked)
+              }
+            />
+            <Input
+              className={styles['field__option-input']}
+              {...register(`questions.${index}.options.${optionIndex}`, {
+                onChange: (event: React.ChangeEvent<HTMLInputElement>) =>
+                  handleOptionTextChange(optionIndex, event.target.value),
+              })}
+              placeholder={`Option ${optionIndex + 1}`}
+            />
+            <Button
+              type="button"
+              variant="destructive"
+              size="icon"
+              aria-label="Remove option"
+              disabled={options.length <= 2}
+              className={cn(options.length <= 2 && 'invisible')}
+              onClick={() => removeOption(optionIndex)}
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          </li>
+        ))}
+      </ul>
       <Button
         type="button"
         variant="outline"

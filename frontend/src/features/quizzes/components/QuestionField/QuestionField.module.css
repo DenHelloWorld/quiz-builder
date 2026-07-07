@@ -16,6 +16,10 @@
   @apply flex flex-col gap-2;
 }
 
+.field__options-list {
+  @apply flex list-none flex-col gap-2;
+}
+
 .field__option {
   @apply flex min-w-0 flex-wrap items-center gap-2;
 }

@@ -1,7 +1,7 @@
 @reference "../../../../app/globals.css";
 
 .list {
-  @apply flex flex-col gap-3;
+  @apply flex list-none flex-col gap-3;
 }
 
 .list__item {

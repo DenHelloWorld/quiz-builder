@@ -44,28 +44,30 @@ export function QuizList({ initialQuizzes }: Props) {
   }
 
   return (
-    <div className={styles.list}>
+    <ul className={styles.list}>
       {quizzes.map((quiz) => (
-        <Card key={quiz.id} className={styles.list__item}>
-          <Link href={`/quizzes/${quiz.id}`} className={styles.list__link}>
-            <p className={styles.list__title}>{quiz.title}</p>
-            <p className={styles.list__count}>
-              {quiz.questionCount}{' '}
-              {quiz.questionCount === 1 ? 'question' : 'questions'}
-            </p>
-          </Link>
-          <Button
-            type="button"
-            variant="destructive"
-            size="icon"
-            aria-label="Delete quiz"
-            disabled={deletingId === quiz.id}
-            onClick={() => handleDelete(quiz.id)}
-          >
-            <Trash2 className="size-4" />
-          </Button>
-        </Card>
+        <li key={quiz.id}>
+          <Card className={styles.list__item}>
+            <Link href={`/quizzes/${quiz.id}`} className={styles.list__link}>
+              <p className={styles.list__title}>{quiz.title}</p>
+              <p className={styles.list__count}>
+                {quiz.questionCount}{' '}
+                {quiz.questionCount === 1 ? 'question' : 'questions'}
+              </p>
+            </Link>
+            <Button
+              type="button"
+              variant="destructive"
+              size="icon"
+              aria-label="Delete quiz"
+              disabled={deletingId === quiz.id}
+              onClick={() => handleDelete(quiz.id)}
+            >
+              <Trash2 className="size-4" />
+            </Button>
+          </Card>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

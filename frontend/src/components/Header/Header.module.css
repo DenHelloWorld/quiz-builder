@@ -24,7 +24,7 @@
   @apply text-foreground bg-muted;
 }
 
-.header__linkLabel {
+.header__link-label {
   @apply hidden sm:inline;
 }
 

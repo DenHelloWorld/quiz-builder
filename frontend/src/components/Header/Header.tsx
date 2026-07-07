@@ -44,7 +44,9 @@ export function Header() {
                       )}
                     >
                       <Icon className="size-4" />
-                      <span className={styles.header__linkLabel}>{label}</span>
+                      <span className={styles['header__link-label']}>
+                        {label}
+                      </span>
                     </Link>
                   }
                 />
