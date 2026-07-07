@@ -18,6 +18,7 @@ cd backend
 npm install
 cp .env.example .env
 npx prisma migrate dev
+npx prisma generate
 npm run start:dev
 ```
 
@@ -28,9 +29,15 @@ npm run start:dev
     actually runs
 - `npx prisma migrate dev` applies the existing migrations in `prisma/migrations/` and
   creates `backend/dev.db`. Safe to re-run; it's a no-op if the database is already up to date.
+- `npx prisma generate` regenerates the Prisma Client. **Don't skip this even though
+  `migrate dev` normally triggers it automatically** — on a fresh `npm install`, npm's
+  script-allowlisting can block Prisma's install-time generation step, and the backend won't
+  compile at all without this (`Module '"@prisma/client"' has no exported member ...`
+  errors). Safe to re-run any time; if it printed "Generated Prisma Client" you're fine.
 - Optional: `npm run db:seed` inserts one sample quiz ("General Knowledge", one question of
   each type) directly into the database, if you'd rather not create one through the UI.
-- `npm run start:dev` starts the API on **http://localhost:3000** (watch mode).
+- `npm run start:dev` starts the API on **http://localhost:3000** (watch mode). First start
+  can take 15–20 seconds to compile — if a request seems to hang, give it a moment.
 
 The backend must be running before starting the frontend, since the frontend fetches data
 from it directly (no mock data, no build-time fallback).
