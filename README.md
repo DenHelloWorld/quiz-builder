@@ -28,6 +28,8 @@ npm run start:dev
     actually runs
 - `npx prisma migrate dev` applies the existing migrations in `prisma/migrations/` and
   creates `backend/dev.db`. Safe to re-run; it's a no-op if the database is already up to date.
+- Optional: `npm run db:seed` inserts one sample quiz ("General Knowledge", one question of
+  each type) directly into the database, if you'd rather not create one through the UI.
 - `npm run start:dev` starts the API on **http://localhost:3000** (watch mode).
 
 The backend must be running before starting the frontend, since the frontend fetches data
@@ -50,6 +52,8 @@ npm run dev
 Open **http://localhost:3001** in a browser. `/` redirects to `/quizzes`.
 
 ## Creating a sample quiz
+
+Already ran `npm run db:seed`? Skip this — a quiz is already there. Otherwise, through the UI:
 
 1. Go to **http://localhost:3001/create** (or click "Create Quiz" in the header)
 2. Enter a title, e.g. "General Knowledge"
