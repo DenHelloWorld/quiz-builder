@@ -1,0 +1,25 @@
+@reference "../../../../app/globals.css";
+
+.field {
+  @apply flex w-full flex-col gap-4 rounded-lg border p-4;
+}
+
+.field__header {
+  @apply flex items-center justify-between gap-3;
+}
+
+.field__type {
+  @apply w-40!;
+}
+
+.field__options {
+  @apply flex flex-col gap-2;
+}
+
+.field__option {
+  @apply flex min-w-0 flex-wrap items-center gap-2;
+}
+
+.field__option-input {
+  @apply min-w-40 flex-1;
+}

@@ -1,0 +1,13 @@
+@reference "../../../../app/globals.css";
+
+.form {
+  @apply mx-auto flex w-full max-w-2xl flex-col gap-6;
+}
+
+.form__questions {
+  @apply flex w-full flex-col gap-4;
+}
+
+.form__actions {
+  @apply flex items-center justify-between;
+}
