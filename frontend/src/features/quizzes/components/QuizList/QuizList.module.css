@@ -5,11 +5,23 @@
 }
 
 .list__item {
-  @apply flex-row! items-center justify-between gap-3 px-4;
+  @apply hover:border-foreground/20 hover:bg-muted/40 flex-row! items-center justify-between gap-3 px-4 transition-colors;
 }
 
 .list__link {
+  @apply flex min-w-0 flex-1 items-center gap-2;
+}
+
+.list__link-text {
   @apply min-w-0 flex-1;
+}
+
+.list__link-icon {
+  @apply text-muted-foreground size-4 shrink-0;
+}
+
+.list__divider {
+  @apply bg-border h-8 w-px;
 }
 
 .list__title {

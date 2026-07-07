@@ -2,10 +2,21 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { PackageOpen, Plus, Trash2 } from 'lucide-react';
+import { ChevronRight, PackageOpen, Plus, Trash2 } from 'lucide-react';
 
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { deleteQuiz } from '../../api/quizzes';
 import type { QuizListItem } from '../../api/types';
 import styles from './QuizList.module.css';
@@ -49,22 +60,49 @@ export function QuizList({ initialQuizzes }: Props) {
         <li key={quiz.id}>
           <Card className={styles.list__item}>
             <Link href={`/quizzes/${quiz.id}`} className={styles.list__link}>
-              <p className={styles.list__title}>{quiz.title}</p>
-              <p className={styles.list__count}>
-                {quiz.questionCount}{' '}
-                {quiz.questionCount === 1 ? 'question' : 'questions'}
-              </p>
+              <span className={styles['list__link-text']}>
+                <p className={styles.list__title}>{quiz.title}</p>
+                <p className={styles.list__count}>
+                  {quiz.questionCount}{' '}
+                  {quiz.questionCount === 1 ? 'question' : 'questions'}
+                </p>
+              </span>
+              <ChevronRight className={styles['list__link-icon']} />
             </Link>
-            <Button
-              type="button"
-              variant="destructive"
-              size="icon"
-              aria-label="Delete quiz"
-              disabled={deletingId === quiz.id}
-              onClick={() => handleDelete(quiz.id)}
-            >
-              <Trash2 className="size-4" />
-            </Button>
+            <div className={styles.list__divider} />
+            <AlertDialog>
+              <AlertDialogTrigger
+                render={
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="icon"
+                    aria-label="Delete quiz"
+                    disabled={deletingId === quiz.id}
+                  >
+                    <Trash2 className="size-4" />
+                  </Button>
+                }
+              />
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Delete this quiz?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    This will permanently delete &quot;{quiz.title}&quot; and
+                    cannot be undone.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+                <AlertDialogFooter>
+                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                  <AlertDialogAction
+                    variant="destructive"
+                    onClick={() => handleDelete(quiz.id)}
+                  >
+                    Delete
+                  </AlertDialogAction>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           </Card>
         </li>
       ))}
